@@ -1,0 +1,25 @@
+Retail trace comparison | 9 paired cases
+run           passed   state OK   replay OK   failed calls
+baseline           3          3           8              3
+changed            6          7           8              2
+
+regressed 1   still_failing 2   fixed 4   stable_pass 2
+
+fixed          cancel-backorder
+  baseline turn 1 step 3 change_address  wrong_tool {"actual": "change_address", "expected": ["get_order", "check_refund", "cancel_order"]}  + missing_action, end_state
+stable_pass    cancel-bundle
+still_failing  cancel-refill
+  baseline turn 1 step 3 cancel_order  write_failed  + end_state
+  changed  turn 1 step 4 cancel_order  write_failed  + end_state
+regressed      cancel-reservation
+  changed  turn 1 step 2 cancel_order  plan_order {"missing_checks": ["check_refund"]}
+fixed          depot-correction
+  baseline turn 2 step 3 change_address  stale_context {"actual": "oak", "expected": "elm", "field": "address", "previous_turn": 1, "source_turn": 2}  + plan_order, end_state
+fixed          gift-routing
+  baseline turn 2 step 3 change_address  lost_context {"expected": "D4", "field": "order_id", "source_turn": 1}  + write_failed, end_state
+stable_pass    locker-redirect
+still_failing  route-pair
+  baseline final  end_state {"actual": {"address": "lily", "status": "cancelled"}, "expected": {"address": "lily", "status": "pending"}, "order_id": "J2"}  + replay_mismatch
+  changed  final  end_state {"actual": {"address": "lily", "status": "cancelled"}, "expected": {"address": "lily", "status": "pending"}, "order_id": "J2"}  + replay_mismatch
+fixed          split-shipment
+  baseline turn 1 step 3 change_address  wrong_argument {"actual": "G8", "expected": "G7", "field": "order_id", "source_turn": 1}  + end_state

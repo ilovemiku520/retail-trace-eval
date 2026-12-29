@@ -1,0 +1,468 @@
+{
+  "results": [
+    {
+      "baseline": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "actual": "change_address",
+            "code": "wrong_tool",
+            "expected": [
+              "get_order",
+              "check_refund",
+              "cancel_order"
+            ],
+            "step": 3,
+            "tool": "change_address",
+            "turn": 1
+          },
+          {
+            "code": "missing_action",
+            "expected": "cancel_order",
+            "step": null
+          },
+          {
+            "actual": {
+              "address": "hazel",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "cedar",
+              "status": "cancelled"
+            },
+            "order_id": "F6",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "case_id": "cancel-backorder",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "fixed"
+    },
+    {
+      "baseline": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": [
+          {
+            "step": 2,
+            "tool": "check_refund",
+            "turn": 1
+          }
+        ]
+      },
+      "case_id": "cancel-bundle",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "stable_pass"
+    },
+    {
+      "baseline": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "code": "write_failed",
+            "step": 3,
+            "tool": "cancel_order",
+            "turn": 1
+          },
+          {
+            "actual": {
+              "address": "moss",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "moss",
+              "status": "cancelled"
+            },
+            "order_id": "H9",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": [
+          {
+            "step": 3,
+            "tool": "cancel_order",
+            "turn": 1
+          }
+        ]
+      },
+      "case_id": "cancel-refill",
+      "changed": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "code": "write_failed",
+            "step": 4,
+            "tool": "cancel_order",
+            "turn": 1
+          },
+          {
+            "actual": {
+              "address": "moss",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "moss",
+              "status": "cancelled"
+            },
+            "order_id": "H9",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": [
+          {
+            "step": 3,
+            "tool": "cancel_order",
+            "turn": 1
+          },
+          {
+            "step": 4,
+            "tool": "cancel_order",
+            "turn": 1
+          }
+        ]
+      },
+      "transition": "still_failing"
+    },
+    {
+      "baseline": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "case_id": "cancel-reservation",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [
+          {
+            "code": "plan_order",
+            "missing_checks": [
+              "check_refund"
+            ],
+            "step": 2,
+            "tool": "cancel_order",
+            "turn": 1
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "regressed"
+    },
+    {
+      "baseline": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "actual": "oak",
+            "code": "stale_context",
+            "expected": "elm",
+            "field": "address",
+            "previous_turn": 1,
+            "source_turn": 2,
+            "step": 3,
+            "tool": "change_address",
+            "turn": 2
+          },
+          {
+            "code": "plan_order",
+            "missing_checks": [
+              "validate_address"
+            ],
+            "step": 3,
+            "tool": "change_address",
+            "turn": 2
+          },
+          {
+            "actual": {
+              "address": "oak",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "elm",
+              "status": "pending"
+            },
+            "order_id": "C3",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "case_id": "depot-correction",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "fixed"
+    },
+    {
+      "baseline": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "code": "lost_context",
+            "expected": "D4",
+            "field": "order_id",
+            "source_turn": 1,
+            "step": 3,
+            "tool": "change_address",
+            "turn": 2
+          },
+          {
+            "code": "write_failed",
+            "step": 3,
+            "tool": "change_address",
+            "turn": 2
+          },
+          {
+            "actual": {
+              "address": "mint",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "rose",
+              "status": "pending"
+            },
+            "order_id": "D4",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": [
+          {
+            "step": 3,
+            "tool": "change_address",
+            "turn": 2
+          }
+        ]
+      },
+      "case_id": "gift-routing",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "fixed"
+    },
+    {
+      "baseline": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "case_id": "locker-redirect",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "stable_pass"
+    },
+    {
+      "baseline": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "actual": {
+              "address": "lily",
+              "status": "cancelled"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "lily",
+              "status": "pending"
+            },
+            "order_id": "J2",
+            "step": null
+          },
+          {
+            "actual": {
+              "address": "lily",
+              "status": "cancelled"
+            },
+            "code": "replay_mismatch",
+            "expected": {
+              "address": "lily",
+              "status": "pending"
+            },
+            "order_id": "J2",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": false,
+        "tool_errors": []
+      },
+      "case_id": "route-pair",
+      "changed": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "actual": {
+              "address": "lily",
+              "status": "cancelled"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "lily",
+              "status": "pending"
+            },
+            "order_id": "J2",
+            "step": null
+          },
+          {
+            "actual": {
+              "address": "lily",
+              "status": "cancelled"
+            },
+            "code": "replay_mismatch",
+            "expected": {
+              "address": "lily",
+              "status": "pending"
+            },
+            "order_id": "J2",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": false,
+        "tool_errors": []
+      },
+      "transition": "still_failing"
+    },
+    {
+      "baseline": {
+        "end_state_ok": false,
+        "issues": [
+          {
+            "actual": "G8",
+            "code": "wrong_argument",
+            "expected": "G7",
+            "field": "order_id",
+            "source_turn": 1,
+            "step": 3,
+            "tool": "change_address",
+            "turn": 1
+          },
+          {
+            "actual": {
+              "address": "fir",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "ivy",
+              "status": "pending"
+            },
+            "order_id": "G7",
+            "step": null
+          },
+          {
+            "actual": {
+              "address": "ivy",
+              "status": "pending"
+            },
+            "code": "end_state",
+            "expected": {
+              "address": "fir",
+              "status": "pending"
+            },
+            "order_id": "G8",
+            "step": null
+          }
+        ],
+        "passed": false,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "case_id": "split-shipment",
+      "changed": {
+        "end_state_ok": true,
+        "issues": [],
+        "passed": true,
+        "replay_consistent": true,
+        "tool_errors": []
+      },
+      "transition": "fixed"
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "cases_by_issue": {
+        "end_state": 6,
+        "lost_context": 1,
+        "missing_action": 1,
+        "plan_order": 1,
+        "replay_mismatch": 1,
+        "stale_context": 1,
+        "write_failed": 2,
+        "wrong_argument": 1,
+        "wrong_tool": 1
+      },
+      "end_state_ok": 3,
+      "passed": 3,
+      "replay_consistent": 8,
+      "tool_errors": 3
+    },
+    "cases": 9,
+    "changed": {
+      "cases_by_issue": {
+        "end_state": 2,
+        "plan_order": 1,
+        "replay_mismatch": 1,
+        "write_failed": 1
+      },
+      "end_state_ok": 7,
+      "passed": 6,
+      "replay_consistent": 8,
+      "tool_errors": 2
+    },
+    "transitions": {
+      "fixed": 4,
+      "regressed": 1,
+      "stable_pass": 2,
+      "still_failing": 2
+    }
+  }
+}
